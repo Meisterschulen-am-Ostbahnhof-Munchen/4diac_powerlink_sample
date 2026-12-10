@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="PLK_DI_DO" Comment="POWERLINK: X20 DI to X20 DO, platform-free">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made&#10;available under the terms of the Eclipse Public License 2.0&#10;which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="HR Agrartechnik GmbH" Version="1.0" Author="Franz Höpfinger" Date="2026-12-10" Remarks="first version">
+	</VersionInfo>
+	<CompilerInfo>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+		<InputVars>
+			<VarDeclaration Name="DEV_NAME" Type="STRING" Comment="Ethernet interface (platform)"/>
+			<VarDeclaration Name="CDC_CFG" Type="STRING" Comment="Path to mnobd.cdc"/>
+			<VarDeclaration Name="APP_CFG" Type="STRING" Comment="Path to xap.xml"/>
+			<VarDeclaration Name="CNID" Type="USINT" Comment="Node ID of the bus coupler"/>
+			<VarDeclaration Name="MODID_DI" Type="UINT" Comment="Module number of the DI card"/>
+			<VarDeclaration Name="MODID_DO" Type="UINT" Comment="Module number of the DO card"/>
+			<VarDeclaration Name="DT" Type="TIME" Comment="Cycle time"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Status of the MN"/>
+		</OutputVars>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="MN" Type="powerlink::POWERLINK_MN" Comment="INIT open: started by E_TRIG (EInit) of the resource" x="-600" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+		</FB>
+		<FB Name="DI" Type="powerlink::X20DI9371" x="600" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+		</FB>
+		<FB Name="DO" Type="powerlink::X20DO9322" x="1900" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+		</FB>
+		<FB Name="E_CYCLE" Type="iec61499::events::E_CYCLE" x="-600" y="1400">
+		</FB>
+		<EventConnections>
+			<Connection Source="MN.INITO" Destination="DI.INIT"/>
+			<Connection Source="DI.INITO" Destination="DO.INIT"/>
+			<Connection Source="DO.INITO" Destination="E_CYCLE.START"/>
+			<Connection Source="E_CYCLE.EO" Destination="DI.REQ"/>
+			<Connection Source="DI.CNF" Destination="DO.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="DEV_NAME" Destination="MN.DEV_NAME"/>
+			<Connection Source="CDC_CFG" Destination="MN.CDC_CFG"/>
+			<Connection Source="APP_CFG" Destination="MN.APP_CFG"/>
+			<Connection Source="MN.STATUS" Destination="STATUS"/>
+			<Connection Source="CNID" Destination="DI.CNID"/>
+			<Connection Source="CNID" Destination="DO.CNID"/>
+			<Connection Source="MODID_DI" Destination="DI.MODID"/>
+			<Connection Source="MODID_DO" Destination="DO.MODID"/>
+			<Connection Source="DT" Destination="E_CYCLE.DT"/>
+			<Connection Source="DI.DI01" Destination="DO.DO01"/>
+			<Connection Source="DI.DI02" Destination="DO.DO02"/>
+			<Connection Source="DI.DI03" Destination="DO.DO03"/>
+			<Connection Source="DI.DI04" Destination="DO.DO04"/>
+			<Connection Source="DI.DI05" Destination="DO.DO05"/>
+			<Connection Source="DI.DI06" Destination="DO.DO06"/>
+			<Connection Source="DI.DI07" Destination="DO.DO07"/>
+			<Connection Source="DI.DI08" Destination="DO.DO08"/>
+			<Connection Source="DI.DI09" Destination="DO.DO09"/>
+			<Connection Source="DI.DI10" Destination="DO.DO10"/>
+			<Connection Source="DI.DI11" Destination="DO.DO11"/>
+			<Connection Source="DI.DI12" Destination="DO.DO12"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>

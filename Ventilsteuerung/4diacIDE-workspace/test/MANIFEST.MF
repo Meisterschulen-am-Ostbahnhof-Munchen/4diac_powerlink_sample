@@ -61,6 +61,7 @@
     <Required SymbolicName="net" Version="3.0.0"/>
     <Required SymbolicName="net_adapter" Version="3.0.0"/>
     <Required SymbolicName="opcua" Version="3.0.0"/>
+    <Required SymbolicName="powerlink" Version="3.0.0"/>
     <Required SymbolicName="quarter" Version="3.0.0"/>
     <Required SymbolicName="rtevents" Version="3.0.0"/>
     <Required SymbolicName="signalprocessing" Version="3.0.0"/>
