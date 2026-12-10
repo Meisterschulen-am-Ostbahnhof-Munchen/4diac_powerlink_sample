@@ -21,46 +21,54 @@
 		</OutputVars>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="MN" Type="powerlink::POWERLINK_MN" Comment="INIT open: started by E_TRIG (EInit) of the resource" x="-600" y="0">
+		<FB Name="MN" Type="powerlink::POWERLINK_MN" Comment="INIT open: started by E_TRIG (EInit) of the resource" x="-3100" y="1100">
 			<Parameter Name="QI" Value="TRUE"/>
 		</FB>
-		<FB Name="DI" Type="powerlink::X20DI9371" x="600" y="0">
+		<FB Name="DI_MOD" Type="powerlink::X20DI9371" x="-400" y="2300">
 			<Parameter Name="QI" Value="TRUE"/>
 		</FB>
-		<FB Name="DO" Type="powerlink::X20DO9322" x="1900" y="0">
+		<FB Name="DO_MOD" Type="powerlink::X20DO9322" x="2200" y="2300">
 			<Parameter Name="QI" Value="TRUE"/>
 		</FB>
-		<FB Name="E_CYCLE" Type="iec61499::events::E_CYCLE" x="-600" y="1400">
+		<FB Name="E_CYCLE" Type="iec61499::events::E_CYCLE" x="-1800" y="2000">
 		</FB>
 		<EventConnections>
-			<Connection Source="MN.INITO" Destination="DI.INIT"/>
-			<Connection Source="DI.INITO" Destination="DO.INIT"/>
-			<Connection Source="DO.INITO" Destination="E_CYCLE.START"/>
-			<Connection Source="E_CYCLE.EO" Destination="DI.REQ"/>
-			<Connection Source="DI.CNF" Destination="DO.REQ"/>
+			<Connection Source="MN.INITO" Destination="DI_MOD.INIT" dx1="1773.33"/>
+			<Connection Source="DI_MOD.INITO" Destination="DO_MOD.INIT"/>
+			<Connection Source="DO_MOD.INITO" Destination="E_CYCLE.START" dx1="80" dx2="80" dy="-660"/>
+			<Connection Source="E_CYCLE.EO" Destination="DI_MOD.REQ" dx1="540"/>
+			<Connection Source="DI_MOD.CNF" Destination="DO_MOD.REQ"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="DEV_NAME" Destination="MN.DEV_NAME"/>
-			<Connection Source="CDC_CFG" Destination="MN.CDC_CFG"/>
-			<Connection Source="APP_CFG" Destination="MN.APP_CFG"/>
-			<Connection Source="MN.STATUS" Destination="STATUS"/>
-			<Connection Source="CNID" Destination="DI.CNID"/>
-			<Connection Source="CNID" Destination="DO.CNID"/>
-			<Connection Source="MODID_DI" Destination="DI.MODID"/>
-			<Connection Source="MODID_DO" Destination="DO.MODID"/>
-			<Connection Source="DT" Destination="E_CYCLE.DT"/>
-			<Connection Source="DI.DI01" Destination="DO.DO01"/>
-			<Connection Source="DI.DI02" Destination="DO.DO02"/>
-			<Connection Source="DI.DI03" Destination="DO.DO03"/>
-			<Connection Source="DI.DI04" Destination="DO.DO04"/>
-			<Connection Source="DI.DI05" Destination="DO.DO05"/>
-			<Connection Source="DI.DI06" Destination="DO.DO06"/>
-			<Connection Source="DI.DI07" Destination="DO.DO07"/>
-			<Connection Source="DI.DI08" Destination="DO.DO08"/>
-			<Connection Source="DI.DI09" Destination="DO.DO09"/>
-			<Connection Source="DI.DI10" Destination="DO.DO10"/>
-			<Connection Source="DI.DI11" Destination="DO.DO11"/>
-			<Connection Source="DI.DI12" Destination="DO.DO12"/>
+			<Connection Source="DEV_NAME" Destination="MN.DEV_NAME" dx1="1933.33"/>
+			<Connection Source="CDC_CFG" Destination="MN.CDC_CFG" dx1="2680"/>
+			<Connection Source="APP_CFG" Destination="MN.APP_CFG" dx1="2180"/>
+			<Connection Source="MN.STATUS" Destination="STATUS" dx1="6353.33"/>
+			<Connection Source="CNID" Destination="DI_MOD.CNID" dx1="2246.67">
+				<Attribute Name="Visible" Value="false"/>
+			</Connection>
+			<Connection Source="CNID" Destination="DO_MOD.CNID" dx1="726.67">
+				<Attribute Name="Visible" Value="false"/>
+			</Connection>
+			<Connection Source="MODID_DI" Destination="DI_MOD.MODID" dx1="2246.67">
+				<Attribute Name="Visible" Value="false"/>
+			</Connection>
+			<Connection Source="MODID_DO" Destination="DO_MOD.MODID" dx1="726.67">
+				<Attribute Name="Visible" Value="false"/>
+			</Connection>
+			<Connection Source="DT" Destination="E_CYCLE.DT" dx1="1393.33"/>
+			<Connection Source="DI_MOD.DI01" Destination="DO_MOD.DO01"/>
+			<Connection Source="DI_MOD.DI02" Destination="DO_MOD.DO02"/>
+			<Connection Source="DI_MOD.DI03" Destination="DO_MOD.DO03"/>
+			<Connection Source="DI_MOD.DI04" Destination="DO_MOD.DO04"/>
+			<Connection Source="DI_MOD.DI05" Destination="DO_MOD.DO05"/>
+			<Connection Source="DI_MOD.DI06" Destination="DO_MOD.DO06"/>
+			<Connection Source="DI_MOD.DI07" Destination="DO_MOD.DO07"/>
+			<Connection Source="DI_MOD.DI08" Destination="DO_MOD.DO08"/>
+			<Connection Source="DI_MOD.DI09" Destination="DO_MOD.DO09"/>
+			<Connection Source="DI_MOD.DI10" Destination="DO_MOD.DO10"/>
+			<Connection Source="DI_MOD.DI11" Destination="DO_MOD.DO11"/>
+			<Connection Source="DI_MOD.DI12" Destination="DO_MOD.DO12"/>
 		</DataConnections>
 	</SubAppNetwork>
 </SubAppType>

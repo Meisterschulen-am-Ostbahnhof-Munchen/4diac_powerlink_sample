@@ -337,6 +337,11 @@
 			<locationURI>WORKSPACE_LOC/.lib/opcua-3.0.0/typelib</locationURI>
 		</link>
 		<link>
+			<name>External Libraries/powerlink</name>
+			<type>2</type>
+			<locationURI>WORKSPACE_LOC/.lib/powerlink-3.0.0/typelib</locationURI>
+		</link>
+		<link>
 			<name>External Libraries/quarter</name>
 			<type>2</type>
 			<locationURI>WORKSPACE_LOC/.lib/quarter-3.0.0/typelib</locationURI>
@@ -670,6 +675,11 @@
 			<name>External Libraries/opcua/MANIFEST.MF</name>
 			<type>1</type>
 			<locationURI>WORKSPACE_LOC/.lib/opcua-3.0.0/MANIFEST.MF</locationURI>
+		</link>
+		<link>
+			<name>External Libraries/powerlink/MANIFEST.MF</name>
+			<type>1</type>
+			<locationURI>WORKSPACE_LOC/.lib/powerlink-3.0.0/MANIFEST.MF</locationURI>
 		</link>
 		<link>
 			<name>External Libraries/quarter/MANIFEST.MF</name>
