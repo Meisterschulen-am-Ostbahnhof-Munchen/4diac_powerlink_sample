@@ -17,7 +17,7 @@
 			<Parameter Name="APP_CFG" Value="'xap.xml'"/>
 			<Parameter Name="CNID" Value="1"/>
 			<Parameter Name="MODID_DI" Value="0"/>
-			<Parameter Name="MODID_DO" Value="1"/>
+			<Parameter Name="MODID_DO" Value="0"/>
 			<Parameter Name="DT" Value="T#10ms"/>
 		</SubApp>
 	</SubAppNetwork>
