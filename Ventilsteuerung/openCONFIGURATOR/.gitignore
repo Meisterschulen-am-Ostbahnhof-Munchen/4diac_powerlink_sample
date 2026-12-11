@@ -1,0 +1,2 @@
+# B&R-Gerätebeschreibungen, werden mit prepare_xdc.py aus dem ModXDD-Paket erzeugt
+/deviceConfiguration/0100006C_*.xdc

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openCONFIGURATORProject xmlns="http://sourceforge.net/projects/openconf/configuration" xmlns:ns2="http://ethernet-powerlink.org/POWERLINK" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://sourceforge.net/projects/openconf/configuration openCONFIGURATOR.xsd">
+  <Generator vendor="Kalycito Infotech Private Limited &amp; B&amp;R Industrial Automation GmbH" toolName="Ethernet POWERLINK openCONFIGURATOR" toolVersion="2.2.1" createdBy="4diac" createdOn="2026-12-10T17:00:00.000+01:00" modifiedBy="4diac" modifiedOn="2026-12-10T17:00:00.000+01:00" />
+  <ProjectConfiguration activeAutoGenerationSetting="all" activePathSetting="default">
+    <PathSettings id="default">
+      <Path id="CONFIG_TEXT" path="output" />
+      <Path id="CONFIG_BINARY" path="output" />
+      <Path id="CONFIG_CHAR_ARRAY" path="output" />
+      <Path id="XML_PROCESS_IMAGE" path="output" />
+      <Path id="C_PROCESS_IMAGE" path="output" />
+      <Path id="CSHARP_PROCESS_IMAGE" path="output" />
+    </PathSettings>
+    <AutoGenerationSettings id="all">
+      <Setting name="GENERATE_MN_MAPPING_FOR_NODES" value="" enabled="true" />
+    </AutoGenerationSettings>
+    <AutoGenerationSettings id="none" />
+  </ProjectConfiguration>
+  <NetworkConfiguration lossOfSocTolerance="50000000">
+    <NodeCollection>
+      <MN name="openPOWERLINK_MN" nodeID="240" pathToXDC="deviceConfiguration/00000000_POWERLINK_CiA302-4_MN.xdc" isAsyncOnly="false" isType1Router="false" isType2Router="false" transmitsPRes="false" />
+      <CN name="X20BC0083" nodeID="1" pathToXDC="deviceConfiguration/0100006C_X20BC0083.xdc" isMultiplexed="false" isChained="false" isMandatory="false" autostartNode="true" resetInOperational="false" verifyAppSwVersion="false" autoAppSwUpdateAllowed="false" isAsyncOnly="false" isType1Router="false" isType2Router="false">
+        <InterfaceList>
+          <Interface id="IF1">
+            <Module name="X20PS9402" position="1" address="1" pathToXDC="deviceConfiguration/0100006C_X20PS9402.xdc" />
+            <Module name="X20DI9371" position="2" address="2" pathToXDC="deviceConfiguration/0100006C_X20DI9371.xdc" />
+            <Module name="X20DO9322" position="3" address="3" pathToXDC="deviceConfiguration/0100006C_X20DO9322.xdc" />
+          </Interface>
+        </InterfaceList>
+      </CN>
+    </NodeCollection>
+  </NetworkConfiguration>
+</openCONFIGURATORProject>
